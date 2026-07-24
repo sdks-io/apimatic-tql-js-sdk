@@ -9,24 +9,15 @@ The following parameters are configurable for the API Client:
 | httpClientOptions | [`Partial<HttpClientOptions>`](../doc/http-client-options.md) | Stable configurable http client options. |
 | unstableHttpClientOptions | `any` | Unstable configurable http client options. |
 | logging | [`PartialLoggingOptions`](../doc/partial-logging-options.md) | Logging Configuration to enable logging |
-| clientCredentialsAuthCredentials | [`ClientCredentialsAuthCredentials`](auth/oauth-2-client-credentials-grant.md) | The credential object for clientCredentialsAuth |
 
 The API client can be initialized as follows:
 
 ## Code-Based Client Initialization
 
 ```ts
-import { Client, LogLevel, OauthScope } from 'apimatic-tql-sdk';
+import { Client, LogLevel } from 'apimatic-tql-sdk';
 
 const client = new Client({
-  clientCredentialsAuthCredentials: {
-    oauthClientId: 'OAuthClientId',
-    oauthClientSecret: 'OAuthClientSecret',
-    oauthScopes: [
-      OauthScope.FactoringWrite,
-      OauthScope.FactoringRead
-    ]
-  },
   timeout: 30000,
   logging: {
     logLevel: LogLevel.Info,

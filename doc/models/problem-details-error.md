@@ -1,8 +1,6 @@
 
 # Problem Details Error
 
-[RFC 7807](https://datatracker.ietf.org/doc/html/rfc7807) Problem Details response returned for validation errors and other non-success outcomes.
-
 *This model accepts additional fields of type unknown.*
 
 ## Structure
@@ -13,21 +11,21 @@
 
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `title` | `string \| undefined` | Optional | Short, human-readable summary of the problem type. |
-| `status` | `number \| undefined` | Optional | HTTP status code. |
-| `detail` | `string \| undefined` | Optional | Detailed, human-readable explanation specific to this occurrence. |
+| `type` | `string \| null \| undefined` | Optional | - |
+| `title` | `string \| null \| undefined` | Optional | - |
+| `status` | `number \| null \| undefined` | Optional | - |
+| `detail` | `string \| null \| undefined` | Optional | - |
+| `instance` | `string \| null \| undefined` | Optional | - |
 | `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
-## Example (as JSON)
+## Example
 
-```json
-{
-  "title": "Validation Error",
-  "status": 400,
-  "detail": "The 'loadNumber' field is required and was not provided.",
-  "exampleAdditionalProperty": {
-    "key1": "val1",
-    "key2": "val2"
+```ts
+try {
+  // make the API call
+} catch (error) {
+  if (error instanceof ProblemDetailsError) {
+    console.log(error.result);
   }
 }
 ```

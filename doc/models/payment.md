@@ -1,10 +1,6 @@
 
 # Payment
 
-Payment and billing details for this invoice.
-
-*This model accepts additional fields of type unknown.*
-
 ## Structure
 
 `Payment`
@@ -13,24 +9,21 @@ Payment and billing details for this invoice.
 
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `invoiceAmount` | `number \| undefined` | Optional | Total invoiced amount. |
-| `paidAmount` | `number \| undefined` | Optional | Amount paid against this invoice so far. |
-| `currency` | `string \| undefined` | Optional | [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html) currency code. |
-| `dueDate` | `string \| null \| undefined` | Optional | Payment due date. |
-| `additionalProperties` | `Record<string, unknown>` | Optional | - |
+| `currency` | `string \| undefined` | Optional | - |
+| `dueDate` | `string \| null \| undefined` | Optional | - |
+| `invoiceAmount` | `number \| undefined` | Optional | - |
+| `paidAmount` | `number \| undefined` | Optional | - |
 
-## Example (as JSON)
+## Example
 
-```json
-{
-  "invoiceAmount": 225.0,
-  "paidAmount": 0.0,
-  "currency": "USD",
-  "dueDate": "2026-02-16",
-  "exampleAdditionalProperty": {
-    "key1": "val1",
-    "key2": "val2"
-  }
-}
+```ts
+import { Payment } from 'apimatic-tql-sdk';
+
+const payment: Payment = {
+  currency: 'currency6',
+  dueDate: '2016-03-13T12:52:32.123Z',
+  invoiceAmount: 88.04,
+  paidAmount: 106.6,
+};
 ```
 

@@ -1,7 +1,5 @@
 # Assignments
 
-Manage factoring company ↔ carrier assignments. A factoring company uses this endpoint to notify TQL that it has been assigned to (or unassigned from) a carrier, along with the effective date.
-
 ```ts
 const assignmentsApi = new AssignmentsApi(client);
 ```
@@ -11,37 +9,25 @@ const assignmentsApi = new AssignmentsApi(client);
 `AssignmentsApi`
 
 
-# Upsert Assignment
-
-Notify TQL that a factoring company has been assigned to — or unassigned from — a carrier. The request is idempotent; sending the same carrier + status combination again is a no-op.
-
-The `effectiveDate` field indicates the date the assignment or un-assignment took effect (i.e., the "as of" date).
-
-**Load event webhooks:** Assigning a carrier also serves as a subscription to load event webhooks for that carrier. Once a carrier is assigned, TQL will begin pushing webhook notifications (e.g., Load Created, Load Dispatched, Load Delivered) for loads where that carrier is the assigned carrier. Unassigning the carrier stops these notifications. The webhook endpoint URL is configured during partner onboarding.
+# Assign or Unassign Factoring Company
 
 ```ts
-async upsertAssignment(
+async assignOrUnassignFactoringCompany(
+  xTenantId: string,
   body: AssignmentRequest,
+  apiVersion?: string,
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<AssignmentResponse>>
 ```
-
-## Authentication
-
-This endpoint requires [bearerAuth](../../doc/auth/oauth-2-client-credentials-grant.md)
 
 ## Parameters
 
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `body` | [`AssignmentRequest`](../../doc/models/assignment-request.md) | Body, Required | The carrier assignment payload including carrier identity, assignment status, and effective date. |
+| `xTenantId` | `string` | Header, Required | Tenant identifier stamped by APIM. Required on all requests. |
+| `body` | [`AssignmentRequest`](../../doc/models/assignment-request.md) | Body, Required | Cancellation token. |
+| `apiVersion` | `string \| undefined` | Query, Optional | - |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
-
-## Requires scope
-
-### bearerAuth
-
-`Factoring.Write`
 
 ## Response Type
 
@@ -52,19 +38,16 @@ This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The 
 ## Example Usage
 
 ```ts
+const xTenantId = 'X-Tenant-Id8';
+
 const body: AssignmentRequest = {
-  carrier: {
-    mcNumber: 'MC-654321',
-    carrierName: 'Swift Logistics LLC',
-    dotNumber: '7654321',
-    scac: 'SWFT',
-  },
-  status: AssignmentStatus.Assigned,
-  effectiveDate: '2026-04-24',
 };
 
 try {
-  const response = await assignmentsApi.upsertAssignment(body);
+  const response = await assignmentsApi.assignOrUnassignFactoringCompany(
+    xTenantId,
+    body
+  );
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -94,5 +77,5 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 400 | Validation error — missing required fields or invalid data. | [`ProblemDetailsError`](../../doc/models/problem-details-error.md) |
+| 400 | Missing required fields or invalid data. | [`ProblemDetailsError`](../../doc/models/problem-details-error.md) |
 

@@ -42,11 +42,6 @@ const client = Client.fromJsonConfig(JSON.stringify(configModule.default));
 {
   "timeout": 30000,
   "environment": "production",
-  "clientCredentialsAuthCredentials": {
-    "oauthClientId": "oauthclientid",
-    "oauthClientSecret": "oauthclientsecret",
-    "oauthClockSkew": 0
-  },
   "httpClientOptions": {
     "timeout": 30000,
     "retryConfig": {

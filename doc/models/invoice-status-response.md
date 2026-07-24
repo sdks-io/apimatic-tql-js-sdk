@@ -1,10 +1,6 @@
 
 # Invoice Status Response
 
-Current processing state of an invoice, including any outstanding exceptions that require resolution.
-
-*This model accepts additional fields of type unknown.*
-
 ## Structure
 
 `InvoiceStatusResponse`
@@ -13,37 +9,42 @@ Current processing state of an invoice, including any outstanding exceptions tha
 
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `loadNumber` | `string \| undefined` | Optional | The TQL load number this invoice was submitted against. |
-| `invoiceNumber` | `string \| undefined` | Optional | The factoring company's invoice number. |
-| `status` | [`InvoiceStatus \| undefined`](../../doc/models/invoice-status.md) | Optional | Processing and payment status of an invoice. The lifecycle typically flows: `Received` → `Validating` → `Processing` → `Approved` → `NotPaid` → `Paid`. Branches include `AwaitingDocuments`, `PendingExceptions`, and `Rejected`. |
-| `receivedAt` | `string \| undefined` | Optional | UTC timestamp when the invoice was received. |
-| `completedAt` | `string \| null \| undefined` | Optional | UTC timestamp when processing completed (null if still in progress). |
-| `totalChargeAmount` | `number \| undefined` | Optional | Sum of all charge amounts on the invoice. |
-| `currency` | `string \| undefined` | Optional | [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html) currency code. |
-| `documents` | [`DocumentType[] \| undefined`](../../doc/models/document-type.md) | Optional | Documents uploaded and linked to this invoice. Each entry indicates the document type. Empty array means no documents have been received yet. |
-| `exceptions` | [`InvoiceException[] \| undefined`](../../doc/models/invoice-exception.md) | Optional | Outstanding exceptions that need resolution. Empty array means no issues. |
-| `additionalProperties` | `Record<string, unknown>` | Optional | - |
+| `data` | [`InvoiceStatusResponseData \| null \| undefined`](../../doc/models/invoice-status-response-data.md) | Optional | - |
+| `errors` | `string[] \| undefined` | Optional | - |
+| `isSuccess` | `boolean \| undefined` | Optional | - |
 
-## Example (as JSON)
+## Example
 
-```json
-{
-  "status": "Received",
-  "totalChargeAmount": 2750,
-  "currency": "USD",
-  "documents": [
-    "BillOfLading",
-    "ProofOfDelivery",
-    "RateConfirmation"
+```ts
+import { InvoiceStatusResponse } from 'apimatic-tql-sdk';
+
+const invoiceStatusResponse: InvoiceStatusResponse = {
+  data: {
+    completedAt: '2016-03-13T12:52:32.123Z',
+    currency: 'currency0',
+    documents: [
+      125,
+      126,
+      127
+    ],
+    issues: [
+      {
+        code: 'code6',
+        createdAt: '2016-03-13T12:52:32.123Z',
+        exceptionId: '0000139c-0000-0000-0000-000000000000',
+        field: 'field2',
+        message: 'message8',
+      }
+    ],
+    invoiceNumber: 'invoiceNumber0',
+    additionalProperties: {
+      'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
+    },
+  },
+  errors: [
+    'errors3'
   ],
-  "loadNumber": "loadNumber8",
-  "invoiceNumber": "invoiceNumber4",
-  "receivedAt": "2016-03-13T12:52:32.123Z",
-  "completedAt": "2016-03-13T12:52:32.123Z",
-  "exampleAdditionalProperty": {
-    "key1": "val1",
-    "key2": "val2"
-  }
-}
+  isSuccess: false,
+};
 ```
 

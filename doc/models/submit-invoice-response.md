@@ -1,10 +1,6 @@
 
 # Submit Invoice Response
 
-Acknowledgement that the invoice was accepted for processing.
-
-*This model accepts additional fields of type unknown.*
-
 ## Structure
 
 `SubmitInvoiceResponse`
@@ -13,22 +9,29 @@ Acknowledgement that the invoice was accepted for processing.
 
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `invoiceNumber` | `string \| undefined` | Optional | The factoring company's invoice number (echoed back). |
-| `status` | [`InvoiceStatus \| undefined`](../../doc/models/invoice-status.md) | Optional | Processing and payment status of an invoice. The lifecycle typically flows: `Received` → `Validating` → `Processing` → `Approved` → `NotPaid` → `Paid`. Branches include `AwaitingDocuments`, `PendingExceptions`, and `Rejected`. |
-| `receivedAt` | `string \| undefined` | Optional | UTC timestamp indicating when the invoice was received. |
-| `additionalProperties` | `Record<string, unknown>` | Optional | - |
+| `data` | [`SubmitInvoiceResponseData \| null \| undefined`](../../doc/models/submit-invoice-response-data.md) | Optional | - |
+| `errors` | `string[] \| undefined` | Optional | - |
+| `isSuccess` | `boolean \| undefined` | Optional | - |
 
-## Example (as JSON)
+## Example
 
-```json
-{
-  "invoiceNumber": "FC-INV-2026-00987",
-  "status": "Received",
-  "receivedAt": "2016-03-13T12:52:32.123Z",
-  "exampleAdditionalProperty": {
-    "key1": "val1",
-    "key2": "val2"
-  }
-}
+```ts
+import { SubmitInvoiceResponse } from 'apimatic-tql-sdk';
+
+const submitInvoiceResponse: SubmitInvoiceResponse = {
+  data: {
+    invoiceNumber: 'invoiceNumber0',
+    receivedAt: '2016-03-13T12:52:32.123Z',
+    status: 78,
+    additionalProperties: {
+      'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
+    },
+  },
+  errors: [
+    'errors7',
+    'errors8'
+  ],
+  isSuccess: false,
+};
 ```
 

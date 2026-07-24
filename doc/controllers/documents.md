@@ -1,7 +1,5 @@
 # Documents
 
-Upload supporting documents such as Bills of Lading, rate confirmations, proof of delivery, and carrier invoices. Documents are automatically parsed and linked to the appropriate invoice.
-
 ```ts
 const documentsApi = new DocumentsApi(client);
 ```
@@ -18,69 +16,41 @@ const documentsApi = new DocumentsApi(client);
 
 # Upload Document
 
-Upload a document via `multipart/form-data` and associate it with an invoice. The request contains two parts:
-
-- **file** — the raw binary document content
-- **metadata** — a JSON string containing the invoice ID,
-  document type, optional file name, and key-value tags
-  (e.g., `"shortage": "2"`, `"palletCount": "14"`)
-
-**Supported document types** are listed in the `DocumentType` enum.
-
-Accepted asynchronously — returns `202` with a document receipt. To upload multiple documents, make one request per document.
-
 ```ts
 async uploadDocument(
-  file: FileWrapper,
-  metadata: DocumentUploadMetadata,
+  xTenantId: string,
+  body: unknown,
+  apiVersion?: string,
   requestOptions?: RequestOptions
-): Promise<ApiResponse<DocumentUploadResponse>>
+): Promise<ApiResponse<UploadResponse>>
 ```
-
-## Authentication
-
-This endpoint requires [bearerAuth](../../doc/auth/oauth-2-client-credentials-grant.md)
 
 ## Parameters
 
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `file` | `FileWrapper` | Form, Required | The document file content. |
-| `metadata` | [`DocumentUploadMetadata`](../../doc/models/document-upload-metadata.md) | Form (JSON-Encoded), Required | Metadata for the document upload, provided as the `metadata` part of the `multipart/form-data` request. Specifies the invoice linkage, document classification, and optional tags. |
+| `xTenantId` | `string` | Header, Required | Tenant identifier stamped by APIM. Required on all requests. |
+| `body` | `unknown` | Body, Required | Cancellation token. |
+| `apiVersion` | `string \| undefined` | Query, Optional | - |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
-
-## Requires scope
-
-### bearerAuth
-
-`Factoring.Write`
 
 ## Response Type
 
 **202**: Document accepted for processing and extraction.
 
-This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `result` property of this instance returns the response data which is of type [`DocumentUploadResponse`](../../doc/models/document-upload-response.md).
+This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `result` property of this instance returns the response data which is of type [`UploadResponse`](../../doc/models/upload-response.md).
 
 ## Example Usage
 
 ```ts
-const file = new FileWrapper(fs.createReadStream('dummy_file'));
+const xTenantId = 'X-Tenant-Id8';
 
-const metadata: DocumentUploadMetadata = {
-  invoiceNumber: 'invoiceNumber6',
-  documentType: DocumentType.BillOfLading,
-  fileName: 'BOL-LD-2026-00142.pdf',
-  tags: {
-    'shortage': '2',
-    'palletCount': '14',
-    'sealNumber': 'SN-00482'
-  },
-};
+const body = { 'key1': 'val1', 'key2': 'val2' };
 
 try {
   const response = await documentsApi.uploadDocument(
-    file,
-    metadata
+    xTenantId,
+    body
   );
 
   // Extracting fully parsed response body.
@@ -111,66 +81,48 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 400 | Validation error — missing required fields or invalid document type. | [`ProblemDetailsError`](../../doc/models/problem-details-error.md) |
+| 400 | Missing required fields or invalid document type. | [`ProblemDetailsError`](../../doc/models/problem-details-error.md) |
 
 
 # Upload Document Base 64
 
-Upload a document as a base64-encoded string in a JSON request body and associate it with an invoice. Use this endpoint when `multipart/form-data` is inconvenient (e.g., from environments that prefer pure JSON payloads).
-
-**Supported document types** are listed in the `DocumentType` enum.
-
-Accepted asynchronously — returns `202` with a document receipt. To upload multiple documents, make one request per document.
-
 ```ts
 async uploadDocumentBase64(
-  body: Base64DocumentUploadRequest,
+  xTenantId: string,
+  body: UploadRequest,
+  apiVersion?: string,
   requestOptions?: RequestOptions
-): Promise<ApiResponse<DocumentUploadResponse>>
+): Promise<ApiResponse<UploadResponse>>
 ```
-
-## Authentication
-
-This endpoint requires [bearerAuth](../../doc/auth/oauth-2-client-credentials-grant.md)
 
 ## Parameters
 
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `body` | [`Base64DocumentUploadRequest`](../../doc/models/base-64-document-upload-request.md) | Body, Required | A JSON payload containing the base64-encoded document content along with invoice linkage, document type, and optional tags. |
+| `xTenantId` | `string` | Header, Required | Tenant identifier stamped by APIM. Required on all requests. |
+| `body` | [`UploadRequest`](../../doc/models/upload-request.md) | Body, Required | Cancellation token. |
+| `apiVersion` | `string \| undefined` | Query, Optional | - |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
-
-## Requires scope
-
-### bearerAuth
-
-`Factoring.Write`
 
 ## Response Type
 
 **202**: Document accepted for processing and extraction.
 
-This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `result` property of this instance returns the response data which is of type [`DocumentUploadResponse`](../../doc/models/document-upload-response.md).
+This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `result` property of this instance returns the response data which is of type [`UploadResponse`](../../doc/models/upload-response.md).
 
 ## Example Usage
 
 ```ts
-const body: Base64DocumentUploadRequest = {
-  invoiceNumber: 'invoiceNumber6',
-  documentType: DocumentType.BillOfLading,
-  document: {
-    content: 'JVBERi0xLjQKJcfs...',
-    fileName: 'NOA-SwiftLogistics.pdf',
-    contentType: 'application/pdf',
-  },
-  tags: {
-    'shortage': '2',
-    'palletCount': '14'
-  },
+const xTenantId = 'X-Tenant-Id8';
+
+const body: UploadRequest = {
 };
 
 try {
-  const response = await documentsApi.uploadDocumentBase64(body);
+  const response = await documentsApi.uploadDocumentBase64(
+    xTenantId,
+    body
+  );
 
   // Extracting fully parsed response body.
   console.log(response.result);
@@ -200,5 +152,5 @@ try {
 
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
-| 400 | Validation error — missing required fields or invalid document type. | [`ProblemDetailsError`](../../doc/models/problem-details-error.md) |
+| 400 | Missing required fields or invalid document type. | [`ProblemDetailsError`](../../doc/models/problem-details-error.md) |
 

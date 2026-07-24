@@ -47,11 +47,6 @@ const client = Client.fromEnvironment({
 TIMEOUT=30000
 ENVIRONMENT=production
 
-# Authentication Credentials
-OAUTH_CLIENT_ID=oauthclientid
-OAUTH_CLIENT_SECRET=oauthclientsecret
-OAUTH_CLOCK_SKEW=0
-
 # Retry Configuration
 MAX_NUMBER_OF_RETRIES=3
 RETRY_ON_TIMEOUT=true

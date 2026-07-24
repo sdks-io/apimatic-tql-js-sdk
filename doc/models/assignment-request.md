@@ -1,10 +1,6 @@
 
 # Assignment Request
 
-Request to assign or unassign a factoring company from a carrier. The carrier is identified by `carrier`. The `effectiveDate` indicates when the assignment or un-assignment took effect.
-
-*This model accepts additional fields of type unknown.*
-
 ## Structure
 
 `AssignmentRequest`
@@ -13,41 +9,35 @@ Request to assign or unassign a factoring company from a carrier. The carrier is
 
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `carrier` | [`CarrierInput2`](../../doc/models/containers/carrier-input-2.md) | Required | Carrier information for the invoiced shipment. At least one of `mcNumber` or `dotNumber` must be provided. |
-| `status` | [`AssignmentStatus`](../../doc/models/assignment-status.md) | Required | Whether the factoring company is assigned to or unassigned from the carrier. |
-| `effectiveDate` | `string` | Required | The date the assignment or un-assignment took effect ("as of" date). [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) date format (YYYY-MM-DD). |
-| `document` | [`Base64Document \| null \| undefined`](../../doc/models/base-64-document.md) | Optional | An optional document to include with the request, encoded as a base64 string. |
-| `additionalProperties` | `Record<string, unknown>` | Optional | - |
+| `carrier` | [`Carrier \| undefined`](../../doc/models/carrier.md) | Optional | - |
+| `document` | [`UploadRequest \| null \| undefined`](../../doc/models/upload-request.md) | Optional | - |
+| `effectiveDate` | `string \| undefined` | Optional | - |
+| `status` | `number \| undefined` | Optional | - |
 
-## Example (as JSON)
+## Example
 
-```json
-{
-  "carrier": {
-    "carrierName": "Swift Logistics LLC",
-    "mcNumber": "MC-654321",
-    "dotNumber": "7654321",
-    "scac": "SWFT",
-    "exampleAdditionalProperty": {
-      "key1": "val1",
-      "key2": "val2"
-    }
+```ts
+import { AssignmentRequest } from 'apimatic-tql-sdk';
+
+const assignmentRequest: AssignmentRequest = {
+  carrier: {
+    carrierName: 'carrierName0',
+    dotNumber: 'dotNumber6',
+    mcNumber: 'mcNumber0',
+    scac: 'scac2',
   },
-  "status": "Assigned",
-  "effectiveDate": "2026-04-24",
-  "document": {
-    "content": "content0",
-    "fileName": "fileName0",
-    "contentType": "contentType2",
-    "exampleAdditionalProperty": {
-      "key1": "val1",
-      "key2": "val2"
-    }
+  document: {
+    content: 'content0',
+    contentType: 'contentType2',
+    documentType: 98,
+    fileName: 'fileName0',
+    invoiceNumber: 'invoiceNumber6',
+    additionalProperties: {
+      'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
+    },
   },
-  "exampleAdditionalProperty": {
-    "key1": "val1",
-    "key2": "val2"
-  }
-}
+  effectiveDate: '2016-03-13T12:52:32.123Z',
+  status: 246,
+};
 ```
 

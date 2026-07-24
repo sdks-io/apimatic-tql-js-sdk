@@ -1,10 +1,6 @@
 
 # Invoice
 
-An invoice object. Properties are organized into logical groups: invoice-level fields at the top, with nested `carrier`, `load`, `payment`, and `documents` objects.
-
-*This model accepts additional fields of type unknown.*
-
 ## Structure
 
 `Invoice`
@@ -13,50 +9,48 @@ An invoice object. Properties are organized into logical groups: invoice-level f
 
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `uri` | `string \| undefined` | Optional | Direct URI to retrieve the full invoice status via GET. |
-| `invoiceNumber` | `string \| undefined` | Optional | The factoring company's invoice number. |
-| `factoringCompanyName` | `string \| undefined` | Optional | Name of the factoring company that submitted this invoice. |
-| `factoringCompanyId` | `string \| null \| undefined` | Optional | Identifier of the factoring company, if provided during submission. |
-| `status` | [`InvoiceStatus \| undefined`](../../doc/models/invoice-status.md) | Optional | Processing and payment status of an invoice. The lifecycle typically flows: `Received` → `Validating` → `Processing` → `Approved` → `NotPaid` → `Paid`. Branches include `AwaitingDocuments`, `PendingExceptions`, and `Rejected`. |
-| `submittedAt` | `string \| undefined` | Optional | UTC timestamp when the invoice was originally submitted. |
-| `lastUpdatedAt` | `string \| undefined` | Optional | UTC timestamp of the most recent update to this invoice. |
-| `hasClaim` | `boolean \| undefined` | Optional | Whether a cargo claim has been filed against this invoice. |
-| `carrier` | [`Carrier \| undefined`](../../doc/models/carrier.md) | Optional | Carrier details associated with this invoice. |
-| `load` | [`Load \| undefined`](../../doc/models/load.md) | Optional | TQL load details associated with this invoice. |
-| `payment` | [`Payment \| undefined`](../../doc/models/payment.md) | Optional | Payment and billing details for this invoice. |
-| `documents` | [`Document[] \| undefined`](../../doc/models/document.md) | Optional | List of documents associated with this invoice. Each entry includes the document ID and its document type. |
-| `additionalProperties` | `Record<string, unknown>` | Optional | - |
+| `carrier` | [`Carrier \| undefined`](../../doc/models/carrier.md) | Optional | - |
+| `documents` | [`InvoiceDocument[] \| undefined`](../../doc/models/invoice-document.md) | Optional | - |
+| `factoringCompanyId` | `string \| null \| undefined` | Optional | - |
+| `factoringCompanyName` | `string \| undefined` | Optional | - |
+| `hasClaim` | `boolean \| undefined` | Optional | - |
+| `invoiceNumber` | `string \| undefined` | Optional | - |
+| `lastUpdatedAt` | `string \| undefined` | Optional | - |
+| `load` | [`LoadSlim \| undefined`](../../doc/models/load-slim.md) | Optional | - |
+| `payment` | [`Payment \| undefined`](../../doc/models/payment.md) | Optional | - |
+| `status` | `number \| undefined` | Optional | - |
+| `submittedAt` | `string \| undefined` | Optional | - |
+| `uri` | `string \| null \| undefined` | Optional | - |
 
-## Example (as JSON)
+## Example
 
-```json
-{
-  "uri": "https://api.example.com/api/invoices/FC-INV-2026-00987",
-  "invoiceNumber": "FC-INV-2026-00987",
-  "factoringCompanyName": "OTR Capital",
-  "factoringCompanyId": "OTRCAP-001",
-  "status": "Received",
-  "submittedAt": "01/19/2026 14:22:00",
-  "lastUpdatedAt": "04/02/2026 14:30:00",
-  "hasClaim": false,
-  "documents": [
+```ts
+import { Invoice } from 'apimatic-tql-sdk';
+
+const invoice: Invoice = {
+  carrier: {
+    carrierName: 'carrierName0',
+    dotNumber: 'dotNumber6',
+    mcNumber: 'mcNumber0',
+    scac: 'scac2',
+  },
+  documents: [
     {
-      "documentId": "d1e2f3a4-b5c6-7890-abcd-ef1234567890",
-      "documentType": "BillOfLading"
+      documentId: '00000c0a-0000-0000-0000-000000000000',
+      documentType: 26,
     },
     {
-      "documentId": "a9b8c7d6-e5f4-3210-fedc-ba0987654321",
-      "documentType": "ProofOfDelivery"
+      documentId: '00000c0a-0000-0000-0000-000000000000',
+      documentType: 26,
     },
     {
-      "documentId": "f0e1d2c3-b4a5-6789-0123-456789abcdef",
-      "documentType": "RateConfirmation"
+      documentId: '00000c0a-0000-0000-0000-000000000000',
+      documentType: 26,
     }
   ],
-  "exampleAdditionalProperty": {
-    "key1": "val1",
-    "key2": "val2"
-  }
-}
+  factoringCompanyId: 'factoringCompanyId2',
+  factoringCompanyName: 'factoringCompanyName8',
+  hasClaim: false,
+};
 ```
 
